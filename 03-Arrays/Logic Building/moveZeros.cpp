@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-//Brute approach
+// Brute approach
 vector<int> moveZerosBrute(int n, vector<int> arr)
 {
     vector<int> temp;
@@ -26,6 +26,30 @@ vector<int> moveZerosBrute(int n, vector<int> arr)
     return arr;
 }
 
+vector<int> moveZeroesOptimal(int n, vector<int> arr)
+{
+    int j = -1;
+    for (int i = 0; i < n; i++)
+    {
+        if (arr[i] == 0)
+        {
+            j = i;
+            break;
+        }
+    }
+
+    for (int i = j + 1; i < n; i++)
+    {
+        if (arr[i] != 0)
+        {
+            swap(arr[i], arr[j]);
+            j++;
+        }
+    }
+
+    return arr;
+}
+
 int main()
 {
     int n;
@@ -36,7 +60,7 @@ int main()
     {
         cin >> arr[i];
     }
-    arr = moveZerosBrute(n, arr);
+    arr = moveZeroesOptimal(n, arr);
 
     for (int i = 0; i < n; i++)
     {
