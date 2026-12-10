@@ -20,6 +20,27 @@ int missingNumberMyBrute(int n, vector<int> arr)
     }
 }
 
+int missingNumberBrute(int n, vector<int> arr)
+{
+    for (int i = 0; i <= n; i++)
+    {
+        bool found = false;
+        for (int j = 0; j < n; j++)
+        {
+            if (arr[j] == i)
+            {
+                found = true;
+                break;
+            }
+        }
+        if (!found)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
 int main()
 {
     int n;
@@ -30,5 +51,5 @@ int main()
         cin >> arr[i];
     }
 
-    cout << missingNumberMyBrute(n, arr);
+    cout << missingNumberBrute(n, arr);
 }
