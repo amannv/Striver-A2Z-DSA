@@ -42,7 +42,7 @@ int missingNumberBrute(int n, vector<int> arr)
     return -1;
 }
 
-// Optimal approach using boolean array
+// Better approach using boolean array
 int missingNumberOptimal(vector<int> &arr)
 {
     vector<bool> present(arr.size() + 1, false);
