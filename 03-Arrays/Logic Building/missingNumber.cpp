@@ -20,6 +20,7 @@ int missingNumberMyBrute(int n, vector<int> arr)
     }
 }
 
+// Real brute approach
 int missingNumberBrute(int n, vector<int> arr)
 {
     for (int i = 0; i <= n; i++)
@@ -41,6 +42,26 @@ int missingNumberBrute(int n, vector<int> arr)
     return -1;
 }
 
+// Optimal approach using boolean array
+int missingNumberOptimal(vector<int> &arr)
+{
+    vector<bool> present(arr.size() + 1, false);
+
+    for (int value : arr)
+    {
+        present[value] = true;
+    }
+
+    for (int value = 0; value <= arr.size(); value++)
+    {
+        if (!present[value])
+        {
+            return value;
+        }
+    }
+    return -1;
+}
+
 int main()
 {
     int n;
@@ -51,5 +72,5 @@ int main()
         cin >> arr[i];
     }
 
-    cout << missingNumberBrute(n, arr);
+    cout << missingNumberOptimal(arr);
 }
