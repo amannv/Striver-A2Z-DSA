@@ -25,6 +25,41 @@ vector<int> intersectionOfArraysBrute(vector<int> a, vector<int> b)
     return intersectArray;
 }
 
+// Optimal Approach
+
+vector<int> intersectionOfArraysOptimal(vector<int> &nums1, vector<int> &nums2)
+{
+    int n = nums1.size();
+    int m = nums2.size();
+
+    int i = 0;
+    int j = 0;
+
+    vector<int> intersectionResult;
+
+    while (i < n && j < m)
+    {
+        if (nums1[i] < nums2[j])
+        {
+            i++;
+        }
+        else if (nums1[i] > nums2[j])
+        {
+            j++;
+        }
+        else
+        {
+            if (intersectionResult.empty() || intersectionResult.back() != nums1[i])
+            {
+                intersectionResult.push_back(nums1[i]);
+            }
+            i++;
+            j++;
+        }
+    }
+    return intersectionResult;
+}
+
 int main()
 {
     int n1;
@@ -45,7 +80,7 @@ int main()
         cin >> b[i];
     }
 
-    vector<int> intersectArray = intersectionOfArraysBrute(a, b);
+    vector<int> intersectArray = intersectionOfArraysOptimal(a, b);
 
     for (int i = 0; i < intersectArray.size(); i++)
     {
