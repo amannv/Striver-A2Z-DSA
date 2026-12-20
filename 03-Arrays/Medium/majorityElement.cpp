@@ -21,7 +21,7 @@ int majorityElementBrute(vector<int> &arr)
     return -1;
 }
 
-int majorityElementOptimal(vector<int> &arr)
+int majorityElementBetter(vector<int> &arr)
 {
     map<int, int> mpp;
     for (int i = 0; i < arr.size(); i++)
@@ -35,6 +35,43 @@ int majorityElementOptimal(vector<int> &arr)
         {
             return it.first;
         }
+    }
+    return -1;
+}
+
+int majorityElementOptimal(vector<int> &arr)
+{
+    int cnt = 0;
+    int el;
+
+    for (int i = 0; i < arr.size(); i++)
+    {
+        if (cnt == 0)
+        {
+            cnt = 1;
+            el = arr[i];
+        }
+        else if (arr[i] == el)
+        {
+            cnt++;
+        }
+        else
+        {
+            cnt--;
+        }
+    }
+    int n = 0;
+    for (int i = 0; i < arr.size(); i++)
+    {
+        if (arr[i] == el)
+        {
+            n++;
+        }
+    }
+
+    if (n > (arr.size() / 2))
+    {
+        return el;
     }
     return -1;
 }
