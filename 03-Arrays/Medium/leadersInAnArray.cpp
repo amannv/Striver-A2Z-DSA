@@ -21,6 +21,24 @@ vector<int> arrayLeadersBrute(vector<int> &arr)
     return ans;
 }
 
+vector<int> arrayLeadersOptimal(vector<int> &arr)
+{
+    vector<int> ans;
+    int maxi = INT_MIN;
+    int n = arr.size();
+    for (int i = n - 1; i >= 0; i--)
+    {
+        if (arr[i] > maxi)
+        {
+            ans.push_back(arr[i]);
+        }
+        maxi = max(arr[i], maxi);
+    }
+    reverse(ans.begin(), ans.end());
+    return ans;
+}
+
+
 int main()
 {
     int n;
@@ -31,7 +49,7 @@ int main()
         cin >> arr[i];
     }
 
-    vector<int> ans = arrayLeadersBrute(arr);
+    vector<int> ans = arrayLeadersOptimal(arr);
 
     for (int i = 0; i < ans.size(); i++)
     {
