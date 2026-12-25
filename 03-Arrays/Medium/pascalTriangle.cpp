@@ -13,3 +13,18 @@ long long nCr(long long n, long long r)
     }
     return res;
 }
+
+// 2. Print all elements of give row number from pascal triangle
+
+void nthRow(long long n)
+{
+    long long ans = 1;
+    cout << ans;
+
+    for (long long i = 1; i < n; i++)
+    {
+        ans = ans * (n - i);
+        ans = ans / (i);
+        cout << ans << " ";
+    }
+}
